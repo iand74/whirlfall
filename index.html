@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Whirlfall</title>
+<meta name="description" content="Battling tops on a shattering glass island. Play solo, on one screen or online with a room code.">
+<meta property="og:title" content="Whirlfall">
+<meta property="og:description" content="Drag and let go to dash. Knock everyone off before the floor goes.">
+<meta property="og:image" content="https://iand74.github.io/whirlfall/docs/cover.jpg">
+<meta name="theme-color" content="#1a1036">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Whirlfall"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="pad"></div>
+<div id="pops"></div>
+
+<div id="hud" hidden>
+  <div id="hl"></div><div id="hc"></div>
+  <div id="hr"><button id="bmute" class="ic" aria-label="Sound"></button><button id="bpause" class="ic" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+</div>
+<div id="big" aria-live="polite"></div>
+<div id="hint"></div>
+
+<section id="title" class="scr">
+  <header><h1>Whirlfall</h1><p>Knock everyone off before the floor goes.</p></header>
+  <nav>
+    <button class="b main" data-go="solo">Solo climb<small id="best"></small></button>
+    <button class="b" data-go="local">One screen<small>2 to 4 players</small></button>
+    <button class="b" data-go="online">Online<small>Up to 6, with a room code</small></button>
+    <div class="row"><button class="t" data-go="how">How to play</button><button class="t" id="tmute"></button></div>
+  </nav>
+</section>
+
+<section id="how" class="scr dlg" hidden><div class="card">
+  <h2>How to play</h2>
+  <dl>
+    <dt>Dash</dt><dd>Drag the way you want to go, then let go. Hold longer to hit harder.</dd>
+    <dt>Perfect dash</dt><dd>Let go in the moment the ring turns gold. You go faster and hit much harder.</dd>
+    <dt>Brace</dt><dd>Tap just before someone hits you. They bounce off, stunned.</dd>
+    <dt>Brake</dt><dd>Winding up slows you down. Use it to stop at the edge.</dd>
+    <dt>Floor</dt><dd>Big dashes crack the tile you leave. Fast tops can skim over a one-tile gap.</dd>
+  </dl>
+  <p class="keys">Keyboard: hold a direction with WASD or the arrows, let go to dash, Space to brace. Gamepads work too: flick the stick, any face button to brace.</p>
+  <button class="b main" data-go="title">Got it</button></div></section>
+
+<section id="local" class="scr dlg" hidden><div class="card">
+  <h2>One screen</h2>
+  <div class="opt"><span>Players</span><div class="seg" id="lp"></div></div>
+  <div class="opt"><span>Computer rivals</span><div class="seg" id="lb"></div></div>
+  <div class="opt"><span>Their skill</span><div class="seg" id="ls"></div></div>
+  <div class="opt"><span>First to</span><div class="seg" id="lt"></div></div>
+  <p class="keys" id="lkeys"></p>
+  <button class="b main" id="lgo">Start</button><button class="t" data-go="title">Back</button></div></section>
+
+<section id="online" class="scr dlg" hidden><div class="card">
+  <h2>Online</h2>
+  <label>Your name<input id="nm" maxlength="10" autocomplete="off" spellcheck="false" placeholder="Name"></label>
+  <button class="b main" id="ohost">Create a room</button>
+  <label>Room code<span class="join"><input id="cd" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><button class="b" id="ojoin">Join</button></span></label>
+  <p id="oerr" class="err" role="alert"></p>
+  <button class="t" data-go="title">Back</button></div></section>
+
+<section id="lobby" class="scr dlg" hidden><div class="card">
+  <p class="lab" id="lbl">Room code</p><div id="code">····</div>
+  <button class="b" id="oshare">Share invite link</button>
+  <ul id="plist"></ul>
+  <div id="hostopts"><div class="opt"><span>Computer rivals</span><div class="seg" id="ob"></div></div><div class="opt"><span>First to</span><div class="seg" id="ot"></div></div></div>
+  <button class="b main" id="ostart">Start</button><p id="owait" class="keys"></p>
+  <button class="t" id="oleave">Leave room</button></div></section>
+
+<section id="perk" class="scr dlg" hidden><div class="card wide"><h2 id="ptitle"></h2><div id="perks"></div></div></section>
+<section id="paused" class="scr dlg" hidden><div class="card"><h2>Paused</h2><button class="b main" id="presume">Keep playing</button><button class="b" id="pquit">Quit to menu</button></div></section>
+<section id="over" class="scr dlg" hidden><div class="card"><h2 id="ot1"></h2><div id="ostats"></div><button class="b main" id="oagain"></button><button class="t" id="omenu">Menu</button></div></section>
+<noscript>Whirlfall needs JavaScript.</noscript>
+<script src="vendor/peerjs.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

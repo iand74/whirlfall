@@ -1,0 +1,3 @@
+- `three.js`: three.js r188, bundled with only the parts used. MIT, copyright three.js authors. https://github.com/mrdoob/three.js
+- `peerjs.min.js`: PeerJS 1.5.5. MIT, copyright Michelle Bu and Eric Zhang. https://github.com/peers/peerjs
+- `../fonts/unbounded.woff2` and `../fonts/figtree.woff2`: SIL Open Font License 1.1. https://openfontlicense.org
